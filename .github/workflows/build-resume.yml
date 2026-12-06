@@ -30,6 +30,12 @@ jobs:
       - name: Regenerate SEO block in index.html
         run: python3 update_seo.py
 
+      # Cache-bust the PDF URL so mobile browsers (which hold PDFs for a
+      # fixed URL far beyond its 10-minute GitHub Pages cache lifetime)
+      # always fetch the new file after a rebuild.
+      - name: Bump Resume.pdf cache-bust version
+        run: sed -i -E 's#src="Resume\.pdf(\?v=[0-9A-Za-z]+)?"#src="Resume.pdf?v=${GITHUB_SHA::7}"#' index.html
+
       - name: Render README preview image
         run: |
           sudo apt-get update -qq
