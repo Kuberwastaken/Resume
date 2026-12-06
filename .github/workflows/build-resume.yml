@@ -34,7 +34,9 @@ jobs:
       # fixed URL far beyond its 10-minute GitHub Pages cache lifetime)
       # always fetch the new file after a rebuild.
       - name: Bump Resume.pdf cache-bust version
-        run: sed -i -E 's#src="Resume\.pdf(\?v=[0-9A-Za-z]+)?"#src="Resume.pdf?v=${GITHUB_SHA::7}"#' index.html
+        run: python3 .github/workflows/bump_pdf_version.py
+        env:
+          PDF_VERSION: ${{ github.sha }}
 
       - name: Render README preview image
         run: |
